@@ -2,8 +2,9 @@
 
 Implementation of **"Dual-Stage Computational Approach for Liver Tumor
 Characterization: U-Net 2D Spatial Analysis and XGBoost-Based Classification"**
-(Gautum, Izhar, Gautam, Sardana, Rai — *Procedia Computer Science* 282 (2026)
+(Gautum, Izhar, Gautam, Sardana, Rai — *Procedia Computer Science* 282 
 952–966, FTNCT08).
+link - https://www.sciencedirect.com/science/article/pii/S1877050926014924
 
 The paper's pipeline has two stages:
 1. **U-Net 2D** segments liver and tumor regions from abdominal CT slices.
