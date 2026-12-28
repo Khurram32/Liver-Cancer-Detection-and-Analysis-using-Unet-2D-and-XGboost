@@ -22,6 +22,7 @@ radiologist annotation as described in the paper.
 
 import argparse
 import json
+import os
 import numpy as np
 
 from data import SyntheticLiverCTDataset, _make_synthetic_ct_slice
@@ -156,6 +157,7 @@ def run_full_classification_pipeline(n_cases: int = None, output_json: str = Non
     }
 
     if output_json:
+        os.makedirs(os.path.dirname(os.path.abspath(output_json)), exist_ok=True)
         with open(output_json, "w") as f:
             json.dump(results, f, indent=2)
         print(f"\nSaved full results to {output_json}")

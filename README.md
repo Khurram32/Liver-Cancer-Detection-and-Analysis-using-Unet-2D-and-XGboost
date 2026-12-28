@@ -14,7 +14,6 @@ The paper's pipeline has two stages:
 ## Project structure
 
 ```
-liver_tumor_pipeline/
 ├── src/
 │   ├── config.py                  # All hyperparameters (Tables 4, 5, 6)
 │   ├── preprocessing.py           # Windowing, norm, denoise, equalize, augment (Sec 3.1.2, Eqs 1-3)
@@ -37,6 +36,8 @@ liver_tumor_pipeline/
 ## Setup
 
 ```bash
+git clone https://github.com/Khurram32/Liver-Cancer-Detection-and-Analysis-using-Unet-2D-and-XGboost.git
+cd Liver-Cancer-Detection-and-Analysis-using-Unet-2D-and-XGboost
 pip install -r requirements.txt
 ```
 
@@ -61,7 +62,7 @@ python3 main.py --n-samples 60 --n-cases 150 --epochs 50
 python3 main.py --data-source lits --data-dir /path/to/lits --n-samples 60
 ```
 
-**Individual stages:**
+**Individual stages** (from `src/`):
 ```bash
 python3 train_segmentation.py --n-samples 40 --epochs 50
 python3 evaluate_segmentation.py --checkpoint ../checkpoints/unet_best.pt
@@ -95,8 +96,9 @@ downloads, `data.py` includes:
   training loop, evaluation metrics, feature extraction, and XGBoost
   classifier can all be exercised and validated.
 
-Swap in real data via `--data-source lits --data-dir ...` once available;
-no other code changes are needed.
+Swap in real data via `--data-source lits --data-dir ...` once available.
+This applies to the segmentation stage only: the classification stage always
+uses synthetic lesions, because LiTS has no benign/malignant labels.
 
 ## What's implemented from the paper
 

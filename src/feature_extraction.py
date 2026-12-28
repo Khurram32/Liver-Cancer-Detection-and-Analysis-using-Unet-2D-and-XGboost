@@ -16,7 +16,7 @@ XGBoost classification stage, spanning three categories:
       ASM (Angular Second Moment)
 
   Intensity:
-    - Mean, Std, Skewness, Kurtosis, Min, Max, Range, Median, IQR
+    - Mean, Std, Skewness, Kurtosis, Min, Max, Range
 """
 
 import numpy as np
@@ -148,8 +148,7 @@ def extract_intensity_features(image: np.ndarray, mask: np.ndarray) -> dict:
     values = image[mask > 0].astype(np.float64)
     if values.size == 0:
         keys = ["mean_intensity", "std_intensity", "skewness", "kurtosis",
-                "min_intensity", "max_intensity", "intensity_range",
-                "median_intensity", "iqr_intensity"]
+                "min_intensity", "max_intensity", "intensity_range"]
         return {k: 0.0 for k in keys}
 
     mean_i = float(np.mean(values))
@@ -157,9 +156,6 @@ def extract_intensity_features(image: np.ndarray, mask: np.ndarray) -> dict:
     skew_i = float(stats.skew(values)) if values.size > 2 else 0.0
     kurt_i = float(stats.kurtosis(values)) if values.size > 2 else 0.0
     min_i, max_i = float(values.min()), float(values.max())
-    median_i = float(np.median(values))
-    q75, q25 = np.percentile(values, [75, 25])
-    iqr_i = float(q75 - q25)
 
     return {
         "mean_intensity": mean_i,
@@ -169,8 +165,6 @@ def extract_intensity_features(image: np.ndarray, mask: np.ndarray) -> dict:
         "min_intensity": min_i,
         "max_intensity": max_i,
         "intensity_range": max_i - min_i,
-        "median_intensity": median_i,
-        "iqr_intensity": iqr_i,
     }
 
 

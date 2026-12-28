@@ -187,7 +187,7 @@ FEATURE_CATEGORY_MAP = {
     # intensity
     "mean_intensity": "Intensity", "std_intensity": "Intensity", "skewness": "Intensity",
     "kurtosis": "Intensity", "min_intensity": "Intensity", "max_intensity": "Intensity",
-    "intensity_range": "Intensity", "median_intensity": "Intensity", "iqr_intensity": "Intensity",
+    "intensity_range": "Intensity",
 }
 
 

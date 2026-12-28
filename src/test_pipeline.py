@@ -114,7 +114,7 @@ def test_feature_extraction_count():
     mask = np.zeros((64, 64), dtype=np.uint8)
     mask[20:40, 20:45] = 1
     feats = extract_all_features(image, mask)
-    assert len(feats) >= 25
+    assert len(feats) == 25
     assert "circularity" in feats and "glcm_contrast" in feats and "mean_intensity" in feats
     print(f"PASS: feature extraction yields {len(feats)} features "
           f"(morphological+texture+intensity)")
